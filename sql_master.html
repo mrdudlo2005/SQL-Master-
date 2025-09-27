@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Master: Learn SQL in 10 Levels</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --danger: #e63946;
+            --warning: #ff9e00;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .progress-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .levels-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .level-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .level-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .level-card.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .level-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .level-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .level-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .level-card.completed .level-number {
+            background: var(--success);
+        }
+        
+        .lesson-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            display: none;
+        }
+        
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .lesson-title {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .lesson-nav {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .lesson-body {
+            margin-bottom: 30px;
+        }
+        
+        .lesson-body h3 {
+            margin: 20px 0 15px;
+            color: var(--secondary);
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        .quiz-container {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid var(--light-gray);
+        }
+        
+        .quiz-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .question {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .option {
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option:hover {
+            border-color: var(--primary);
+            background: #f0f4ff;
+        }
+        
+        .option.selected {
+            border-color: var(--primary);
+            background: #e6eeff;
+        }
+        
+        .project-container {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid var(--light-gray);
+        }
+        
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .project-desc {
+            background: #e6f7ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .project-steps {
+            padding-left: 20px;
+        }
+        
+        .project-steps li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .result-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+        
+        .result-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .result-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .level-completed {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #e6f7ff 0%, #d1e8ff 100%);
+            border-radius: 15px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .level-completed h3 {
+            font-size: 1.8rem;
+            color: var(--success);
+            margin-bottom: 15px;
+        }
+        
+        .level-completed p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .levels-container {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .lesson-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-database"></i> SQL Master</h1>
+            <p>Learn SQL fundamentals through 10 interactive levels. Complete each level with quizzes and build real-world projects!</p>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-header">
+                <h2>Your Progress</h2>
+                <span id="progress-text">Level 1 of 10</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+        
+        <div class="levels-container" id="levels-container">
+            <!-- Level cards will be generated by JavaScript -->
+        </div>
+        
+        <div class="lesson-content" id="lesson-content">
+            <!-- Lesson content will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        // Level data structure
+        const levels = [
+            {
+                id: 1,
+                title: "Introduction to SQL",
+                description: "Learn what SQL is and basic SELECT statements",
+                content: `
+                    <h3>What is SQL?</h3>
+                    <p>SQL (Structured Query Language) is a standard language for managing and manipulating relational databases. It allows you to:</p>
+                    <ul>
+                        <li>Retrieve data from databases</li>
+                        <li>Insert, update, and delete records</li>
+                        <li>Create new databases and tables</li>
+                        <li>Set permissions on tables, procedures, and views</li>
+                    </ul>
+                    
+                    <h3>The SELECT Statement</h3>
+                    <p>The SELECT statement is used to retrieve data from a database. The basic syntax is:</p>
+                    <div class="code-block">
+                        SELECT column1, column2, ...<br>
+                        FROM table_name;
+                    </div>
+                    <p>To select all columns from a table, use the asterisk (*) wildcard:</p>
+                    <div class="code-block">
+                        SELECT * FROM table_name;
+                    </div>
+                    <p>Example: Get all customer information</p>
+                    <div class="code-block">
+                        SELECT * FROM customers;
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "What does SQL stand for?",
+                        options: [
+                            "Structured Query Language",
+                            "Simple Query Language",
+                            "Standard Question Language",
+                            "System Query Logic"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        question: "Which statement is used to retrieve data from a database?",
+                        options: [
+                            "GET",
+                            "SELECT",
+                            "FIND",
+                            "EXTRACT"
+                        ],
+                        answer: 1
+                    },
+                    {
+                        question: "How do you select all columns from a table named 'products'?",
+                        options: [
+                            "SELECT ALL FROM products;",
+                            "SELECT * FROM products;",
+                            "SELECT products.*;",
+                            "GET * FROM products;"
+                        ],
+                        answer: 1
+                    }
+                ],
+                project: {
+                    title: "Customer Database Explorer",
+                    description: "Create a simple customer database and write queries to explore it.",
+                    steps: [
+                        "Create a table called 'customers' with columns: id (INT), name (VARCHAR), email (VARCHAR), city (VARCHAR)",
+                        "Insert 5 sample customer records",
+                        "Write a query to retrieve all customers",
+                        "Write a query to retrieve only the names and emails of customers"
+                    ]
+                }
+            },
+            {
+                id: 2,
+                title: "Filtering Data with WHERE",
+                description: "Learn to filter results using the WHERE clause",
+                content: `
+                    <h3>The WHERE Clause</h3>
+                    <p>The WHERE clause is used to filter records and extract only those that fulfill a specified condition.</p>
+                    <div class="code-block">
+                        SELECT column1, column2, ...<br>
+                        FROM table_name<br>
+                        WHERE condition;
+                    </div>
+                    
+                    <h3>Comparison Operators</h3>
+                    <ul>
+                        <li>= Equal</li>
+                        <li><> or != Not equal</li>
+                        <li>> Greater than</li>
+                        <li>< Less than</li>
+                        <li>>= Greater than or equal</li>
+                        <li><= Less than or equal</li>
+                    </ul>
+                    
+                    <p>Example: Get customers from New York</p>
+                    <div class="code-block">
+                        SELECT * FROM customers<br>
+                        WHERE city = 'New York';
+                    </div>
+                    
+                    <h3>Logical Operators</h3>
+                    <p>You can combine conditions using AND, OR, and NOT:</p>
+                    <div class="code-block">
+                        SELECT * FROM customers<br>
+                        WHERE city = 'New York' AND age > 30;
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "Which clause is used to filter records in SQL?",
+                        options: [
+                            "FILTER",
+                            "WHERE",
+                            "HAVING",
+                            "CONDITION"
+                        ],
+                        answer: 1
+                    },
+                    {
+                        question: "How would you select products with price greater than 100?",
+                        options: [
+                            "SELECT * FROM products WHERE price > 100;",
+                            "SELECT * FROM products FILTER price > 100;",
+                            "SELECT * FROM products HAVING price > 100;",
+                            "SELECT * FROM products CONDITION price > 100;"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        question: "Which operator means 'not equal' in SQL?",
+                        options: [
+                            "!=",
+                            "<>",
+                            "Both != and <>",
+                            "NE"
+                        ],
+                        answer: 2
+                    }
+                ],
+                project: {
+                    title: "Product Inventory Filter",
+                    description: "Build a product inventory system with filtering capabilities.",
+                    steps: [
+                        "Create a 'products' table with columns: id, name, category, price, stock",
+                        "Insert 10 sample products across different categories",
+                        "Write a query to find all products in the 'Electronics' category",
+                        "Write a query to find products with price between 50 and 200",
+                        "Write a query to find products that are out of stock (stock = 0)"
+                    ]
+                }
+            },
+            {
+                id: 3,
+                title: "Sorting Results with ORDER BY",
+                description: "Learn to sort query results in ascending or descending order",
+                content: `
+                    <h3>The ORDER BY Clause</h3>
+                    <p>The ORDER BY keyword is used to sort the result-set in ascending or descending order.</p>
+                    <div class="code-block">
+                        SELECT column1, column2, ...<br>
+                        FROM table_name<br>
+                        ORDER BY column1, column2, ... ASC|DESC;
+                    </div>
+                    
+                    <p>By default, ORDER BY sorts in ascending order (ASC). To sort in descending order, use DESC.</p>
+                    
+                    <p>Example: Sort customers by name in ascending order</p>
+                    <div class="code-block">
+                        SELECT * FROM customers<br>
+                        ORDER BY name ASC;
+                    </div>
+                    
+                    <p>Example: Sort products by price (highest first)</p>
+                    <div class="code-block">
+                        SELECT * FROM products<br>
+                        ORDER BY price DESC;
+                    </div>
+                    
+                    <h3>Sorting by Multiple Columns</h3>
+                    <p>You can sort by multiple columns. The result-set is sorted by the first column, then by the second column if there are ties.</p>
+                    <div class="code-block">
+                        SELECT * FROM customers<br>
+                        ORDER BY city ASC, name DESC;
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "What is the default sort order in SQL?",
+                        options: [
+                            "Descending (DESC)",
+                            "Ascending (ASC)",
+                            "Alphabetical",
+                            "Numerical"
+                        ],
+                        answer: 1
+                    },
+                    {
+                        question: "How would you sort products by name in descending order?",
+                        options: [
+                            "SELECT * FROM products ORDER BY name DESC;",
+                            "SELECT * FROM products SORT BY name DESC;",
+                            "SELECT * FROM products ORDER name DESC;",
+                            "SELECT * FROM products GROUP BY name DESC;"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        question: "Can you sort by multiple columns in SQL?",
+                        options: [
+                            "No, only one column at a time",
+                            "Yes, by listing multiple columns after ORDER BY",
+                            "Only if they are of the same data type",
+                            "Only in advanced SQL databases"
+                        ],
+                        answer: 1
+                    }
+                ],
+                project: {
+                    title: "Employee Directory",
+                    description: "Create an employee directory with sorting capabilities.",
+                    steps: [
+                        "Create an 'employees' table with columns: id, first_name, last_name, department, salary, hire_date",
+                        "Insert 8 sample employee records",
+                        "Write a query to list all employees sorted by last name",
+                        "Write a query to list employees in the 'Sales' department sorted by salary (highest first)",
+                        "Write a query to list all employees sorted by department, then by hire date (oldest first)"
+                    ]
+                }
+            },
+            {
+                id: 4,
+                title: "Limiting Results with LIMIT",
+                description: "Learn to restrict the number of records returned",
+                content: `
+                    <h3>The LIMIT Clause</h3>
+                    <p>The LIMIT clause is used to specify the number of records to return. This is useful for pagination and performance.</p>
+                    <div class="code-block">
+                        SELECT column1, column2, ...<br>
+                        FROM table_name<br>
+                        LIMIT number;
+                    </div>
+                    
+                    <p>Example: Get the first 5 customers</p>
+                    <div class="code-block">
+                        SELECT * FROM customers<br>
+                        LIMIT 5;
+                    </div>
+                    
+                    <h3>Combining with ORDER BY</h3>
+                    <p>LIMIT is often used with ORDER BY to get the top N records.</p>
+                    <p>Example: Get the 3 most expensive products</p>
+                    <div class="code-block">
+                        SELECT * FROM products<br>
+                        ORDER BY price DESC<br>
+                        LIMIT 3;
+                    </div>
+                    
+                    <h3>OFFSET for Pagination</h3>
+                    <p>OFFSET is used to skip a specified number of rows before starting to return rows.</p>
+                    <div class="code-block">
+                        SELECT * FROM products<br>
+                        ORDER BY id<br>
+                        LIMIT 10 OFFSET 20;
+                    </div>
+                    <p>This would return rows 21-30 (useful for pagination).</p>
+                `,
+                quiz: [
+                    {
+                        question: "What does the LIMIT clause do?",
+                        options: [
+                            "Limits the size of the database",
+                            "Restricts the number of records returned",
+                            "Limits the number of columns in a table",
+                            "Restricts user access to the database"
+                        ],
+                        answer: 1
+                    },
+                    {
+                        question: "How would you get the top 5 highest paid employees?",
+                        options: [
+                            "SELECT * FROM employees ORDER BY salary DESC LIMIT 5;",
+                            "SELECT TOP 5 * FROM employees ORDER BY salary DESC;",
+                            "SELECT * FROM employees LIMIT 5 ORDER BY salary DESC;",
+                            "SELECT * FROM employees WHERE ROWNUM <= 5 ORDER BY salary DESC;"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        question: "What does OFFSET do in a SQL query?",
+                        options: [
+                            "Skips a specified number of rows before returning results",
+                            "Offsets the position of columns in the result",
+                            "Creates an offset in the database storage",
+                            "Offsets the time zone for datetime columns"
+                        ],
+                        answer: 0
+                    }
+                ],
+                project: {
+                    title: "Blog Post Pagination",
+                    description: "Implement pagination for a blog post system.",
+                    steps: [
+                        "Create a 'posts' table with columns: id, title, content, author, published_date",
+                        "Insert 15 sample blog posts",
+                        "Write a query to get the first 5 posts (page 1)",
+                        "Write a query to get the next 5 posts (page 2) using OFFSET",
+                        "Write a query to get the 3 most recent posts"
+                    ]
+                }
+            },
+            {
+                id: 5,
+                title: "Aggregate Functions",
+                description: "Learn to perform calculations on data using functions like COUNT, SUM, AVG",
+                content: `
+                    <h3>What are Aggregate Functions?</h3>
+                    <p>Aggregate functions perform a calculation on a set of values and return a single value.</p>
+                    
+                    <h3>Common Aggregate Functions</h3>
+                    <ul>
+                        <li><strong>COUNT()</strong> - Returns the number of rows</li>
+                        <li><strong>SUM()</strong> - Returns the total sum of a numeric column</li>
+                        <li><strong>AVG()</strong> - Returns the average value of a numeric column</li>
+                        <li><strong>MIN()</strong> - Returns the smallest value</li>
+                        <li><strong>MAX()</strong> - Returns the largest value</li>
+                    </ul>
+                    
+                    <p>Example: Count the number of customers</p>
+                    <div class="code-block">
+                        SELECT COUNT(*) FROM customers;
+                    </div>
+                    
+                    <p>Example: Get the average product price</p>
+                    <div class="code-block">
+                        SELECT AVG(price) FROM products;
+                    </div>
+                    
+                    <h3>Using with WHERE</h3>
+                    <p>You can combine aggregate functions with WHERE to calculate on filtered data.</p>
+                    <div class="code-block">
+                        SELECT AVG(salary) FROM employees<br>
+                        WHERE department = 'Engineering';
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "Which function returns the number of rows in a table?",
+                        options: [
+                            "TOTAL()",
+                            "COUNT()",
+                            "SUM()",
+                            "NUMBER()"
+                        ],
+                        answer: 1
+                    },
+                    {
+                        question: "How would you find the highest salary in the employees table?",
+                        options: [
+                            "SELECT TOP salary FROM employees;",
+                            "SELECT MAX(salary) FROM employees;",
+                            "SELECT HIGHEST(salary) FROM employees;",
+                            "SELECT salary FROM employees ORDER BY salary DESC LIMIT 1;"
+                        ],
+                        answer: 1
+                    },
+                    {
+                        question: "What does AVG() function return?",
+                        options: [
+                            "The most frequent value",
+                            "The middle value",
+                            "The average value",
+                            "The total sum"
+                        ],
+                        answer: 2
+                    }
+                ],
+                project: {
+                    title: "Sales Analytics Dashboard",
+                    description: "Create a sales analytics dashboard with key metrics.",
+                    steps: [
+                        "Create a 'sales' table with columns: id, product_id, amount, sale_date, region",
+                        "Insert 20 sample sales records",
+                        "Write a query to count total sales",
+                        "Write a query to calculate total revenue (SUM of amount)",
+                        "Write a query to find the average sale amount",
+                        "Write a query to find the highest and lowest sale amounts"
+                    ]
+                }
+            },
+            {
+                id: 6,
+                title: "Grouping Data with GROUP BY",
+                description: "Learn to group rows that have the same values in specified columns",
+                content: `
+                    <h3>The GROUP BY Statement</h3>
+                    <p>The GROUP BY statement groups rows that have the same values into summary rows.</p>
+                    <p>GROUP BY is often used with aggregate functions to group the result-set by one or more columns.</p>
+                    
+                    <div class="code-block">
+                        SELECT column_name(s), aggregate_function(column_name)<br>
+                        FROM table_name<br>
+                        WHERE condition<br>
+                        GROUP BY column_name(s);
+                    </div>
+                    
+                    <p>Example: Count customers in each city</p>
+                    <div class="code-block">
+                        SELECT city, COUNT(*)<br>
+                        FROM customers<br>
+                        GROUP BY city;
+                    </div>
+                    
+                    <h3>GROUP BY with Multiple Columns</h3>
+                    <p>You can group by multiple columns to create more detailed groupings.</p>
+                    <div class="code-block">
+                        SELECT department, job_title, COUNT(*)<br>
+                        FROM employees<br>
+                        GROUP BY department, job_title;
+                    </div>
+                    
+                    <h3>HAVING Clause</h3>
+                    <p>The HAVING clause is used to filter groups (similar to WHERE for rows).</p>
+                    <div class="code-block">
+                        SELECT city, COUNT(*)<br>
+                        FROM customers<br>
+                        GROUP BY city<br>
+                        HAVING COUNT(*) > 5;
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "What is the purpose of GROUP BY in SQL?",
+                        options: [
+                            "To sort the results",
+                            "To filter individual rows",
+                            "To group rows with the same values",
+                            "To join multiple tables"
+                        ],
+                        answer: 2
+                    },
+                    {
+                        question: "Which clause is used to filter groups after GROUP BY?",
+                        options: [
+                            "WHERE",
+                            "FILTER",
+                            "HAVING",
+                            "GROUP HAVING"
+                        ],
+                        answer: 2
+                    },
+                    {
+                        question: "Can you use aggregate functions without GROUP BY?",
+                        options: [
+                            "No, it's always required",
+                            "Yes, but only for the entire table",
+                            "Only with the HAVING clause",
+                            "Only in subqueries"
+                        ],
+                        answer: 1
+                    }
+                ],
+                project: {
+                    title: "Customer Segmentation Analysis",
+                    description: "Analyze customer data by segments using grouping.",
+                    steps: [
+                        "Create a 'customers' table with columns: id, name, email, city, age, signup_date",
+                        "Insert 15 sample customer records from different cities",
+                        "Write a query to count customers per city",
+                        "Write a query to find the average age of customers per city",
+                        "Write a query to find cities with more than 3 customers"
+                    ]
+                }
+            },
+            {
+                id: 7,
+                title: "Joining Tables",
+                description: "Learn to combine data from multiple tables using JOINs",
+                content: `
+                    <h3>What are JOINs?</h3>
+                    <p>JOINs are used to combine rows from two or more tables based on a related column between them.</p>
+                    
+                    <h3>Types of JOINs</h3>
+                    <ul>
+                        <li><strong>INNER JOIN</strong>: Returns records that have matching values in both tables</li>
+                        <li><strong>LEFT JOIN</strong>: Returns all records from the left table, and matched records from the right table</li>
+                        <li><strong>RIGHT JOIN</strong>: Returns all records from the right table, and matched records from the left table</li>
+                        <li><strong>FULL OUTER JOIN</strong>: Returns all records when there is a match in either left or right table</li>
+                    </ul>
+                    
+                    <h3>INNER JOIN Example</h3>
+                    <div class="code-block">
+                        SELECT orders.id, customers.name, orders.amount<br>
+                        FROM orders<br>
+                        INNER JOIN customers ON orders.customer_id = customers.id;
+                    </div>
+                    
+                    <h3>LEFT JOIN Example</h3>
+                    <div class="code-block">
+                        SELECT customers.name, orders.amount<br>
+                        FROM customers<br>
+                        LEFT JOIN orders ON customers.id = orders.customer_id;
+                    </div>
+                    <p>This returns all customers, even if they have no orders.</p>
+                `,
+                quiz: [
+                    {
+                        question: "Which JOIN returns only records that have matching values in both tables?",
+                        options: [
+                            "LEFT JOIN",
+                            "RIGHT JOIN",
+                            "INNER JOIN",
+                            "FULL OUTER JOIN"
+                        ],
+                        answer: 2
+                    },
+                    {
+                        question: "What does a LEFT JOIN return?",
+                        options: [
+                            "All records from the right table and matched records from the left",
+                            "All records from the left table and matched records from the right",
+                            "Only records that match in both tables",
+                            "All records from both tables"
+                        ],
+                        answer: 1
+                    },
+                    {
+                        question: "What is the purpose of the ON clause in a JOIN?",
+                        options: [
+                            "To specify the join condition",
+                            "To filter the results after joining",
+                            "To sort the joined results",
+                            "To limit the number of joined rows"
+                        ],
+                        answer: 0
+                    }
+                ],
+                project: {
+                    title: "Order Management System",
+                    description: "Build an order management system that links customers and orders.",
+                    steps: [
+                        "Create a 'customers' table with columns: id, name, email",
+                        "Create an 'orders' table with columns: id, customer_id, product, amount, order_date",
+                        "Insert sample data into both tables",
+                        "Write a query to show all orders with customer names (INNER JOIN)",
+                        "Write a query to show all customers and their orders, including customers with no orders (LEFT JOIN)"
+                    ]
+                }
+            },
+            {
+                id: 8,
+                title: "Subqueries",
+                description: "Learn to use queries within queries for advanced data retrieval",
+                content: `
+                    <h3>What are Subqueries?</h3>
+                    <p>A subquery is a query nested inside another query. The inner query runs first, and its result is used by the outer query.</p>
+                    
+                    <h3>Subquery in WHERE Clause</h3>
+                    <p>Example: Find products with price above average</p>
+                    <div class="code-block">
+                        SELECT name, price<br>
+                        FROM products<br>
+                        WHERE price > (SELECT AVG(price) FROM products);
+                    </div>
+                    
+                    <h3>Subquery in FROM Clause</h3>
+                    <p>Example: Use a subquery as a derived table</p>
+                    <div class="code-block">
+                        SELECT customer_id, total_spent<br>
+                        FROM (SELECT customer_id, SUM(amount) as total_spent<br>
+                              FROM orders<br>
+                              GROUP BY customer_id) AS customer_totals<br>
+                        WHERE total_spent > 1000;
+                    </div>
+                    
+                    <h3>Correlated Subqueries</h3>
+                    <p>A correlated subquery references columns from the outer query.</p>
+                    <div class="code-block">
+                        SELECT name, salary<br>
+                        FROM employees e1<br>
+                        WHERE salary > (SELECT AVG(salary)<br>
+                                        FROM employees e2<br>
+                                        WHERE e2.department = e1.department);
+                    </div>
+                    <p>This finds employees earning more than the average in their department.</p>
+                `,
+                quiz: [
+                    {
+                        question: "What is a subquery?",
+                        options: [
+                            "A query that deletes data",
+                            "A query nested inside another query",
+                            "A query that updates multiple tables",
+                            "A query with multiple SELECT statements"
+                        ],
+                        answer: 1
+                    },
+                    {
+                        question: "Where can subqueries be used?",
+                        options: [
+                            "Only in the WHERE clause",
+                            "In WHERE, FROM, and SELECT clauses",
+                            "Only in the FROM clause",
+                            "Only with JOIN statements"
+                        ],
+                        answer: 1
+                    },
+                    {
+                        question: "What is a correlated subquery?",
+                        options: [
+                            "A subquery that references columns from the outer query",
+                            "A subquery that joins two tables",
+                            "A subquery that uses aggregate functions",
+                            "A subquery that returns multiple rows"
+                        ],
+                        answer: 0
+                    }
+                ],
+                project: {
+                    title: "Advanced Employee Analysis",
+                    description: "Perform advanced analysis on employee data using subqueries.",
+                    steps: [
+                        "Create an 'employees' table with columns: id, name, department, salary, hire_date",
+                        "Insert 12 sample employee records across 3 departments",
+                        "Write a query to find employees earning more than the company average",
+                        "Write a query to find the highest paid employee in each department using a subquery",
+                        "Write a query to find employees hired after the most recent hire in the 'Sales' department"
+                    ]
+                }
+            },
+            {
+                id: 9,
+                title: "Modifying Data: INSERT, UPDATE, DELETE",
+                description: "Learn to add, modify, and remove data from tables",
+                content: `
+                    <h3>INSERT Statement</h3>
+                    <p>The INSERT statement is used to add new records to a table.</p>
+                    <div class="code-block">
+                        INSERT INTO table_name (column1, column2, ...)<br>
+                        VALUES (value1, value2, ...);
+                    </div>
+                    <p>Example:</p>
+                    <div class="code-block">
+                        INSERT INTO customers (name, email, city)<br>
+                        VALUES ('John Doe', 'john@example.com', 'New York');
+                    </div>
+                    
+                    <h3>UPDATE Statement</h3>
+                    <p>The UPDATE statement is used to modify existing records.</p>
+                    <div class="code-block">
+                        UPDATE table_name<br>
+                        SET column1 = value1, column2 = value2, ...<br>
+                        WHERE condition;
+                    </div>
+                    <p>Example: Update John's email</p>
+                    <div class="code-block">
+                        UPDATE customers<br>
+                        SET email = 'john.doe@example.com'<br>
+                        WHERE name = 'John Doe';
+                    </div>
+                    <p class="warning">Always use WHERE with UPDATE to avoid updating all rows!</p>
+                    
+                    <h3>DELETE Statement</h3>
+                    <p>The DELETE statement is used to delete existing records.</p>
+                    <div class="code-block">
+                        DELETE FROM table_name<br>
+                        WHERE condition;
+                    </div>
+                    <p>Example: Delete a customer</p>
+                    <div class="code-block">
+                        DELETE FROM customers<br>
+                        WHERE id = 5;
+                    </div>
+                    <p class="warning">Always use WHERE with DELETE to avoid deleting all rows!</p>
+                `,
+                quiz: [
+                    {
+                        question: "Which statement is used to add new records to a table?",
+                        options: [
+                            "ADD",
+                            "INSERT",
+                            "CREATE",
+                            "PUT"
+                        ],
+                        answer: 1
+                    },
+                    {
+                        question: "What happens if you run UPDATE without a WHERE clause?",
+                        options: [
+                            "It updates the first row only",
+                            "It updates all rows in the table",
+                            "It throws an error",
+                            "It does nothing"
+                        ],
+                        answer: 1
+                    },
+                    {
+                        question: "Which statement permanently removes records from a table?",
+                        options: [
+                            "REMOVE",
+                            "DROP",
+                            "DELETE",
+                            "ERASE"
+                        ],
+                        answer: 2
+                    }
+                ],
+                project: {
+                    title: "Inventory Management System",
+                    description: "Build a complete inventory management system with CRUD operations.",
+                    steps: [
+                        "Create a 'products' table with columns: id, name, category, price, stock",
+                        "Insert 5 initial products",
+                        "Update the price of one product",
+                        "Add 3 new products to the inventory",
+                        "Delete a discontinued product",
+                        "Verify your changes with SELECT queries"
+                    ]
+                }
+            },
+            {
+                id: 10,
+                title: "Creating Tables and Database Design",
+                description: "Learn to design databases and create tables with constraints",
+                content: `
+                    <h3>CREATE TABLE Statement</h3>
+                    <p>The CREATE TABLE statement is used to create a new table in a database.</p>
+                    <div class="code-block">
+                        CREATE TABLE table_name (<br>
+                            column1 datatype constraints,<br>
+                            column2 datatype constraints,<br>
+                            ...<br>
+                        );
+                    </div>
+                    
+                    <h3>Common Data Types</h3>
+                    <ul>
+                        <li><strong>INTEGER</strong> - Whole numbers</li>
+                        <li><strong>VARCHAR(n)</strong> - Variable-length string (n = max length)</li>
+                        <li><strong>TEXT</strong> - Long text</li>
+                        <li><strong>DATE</strong> - Date value</li>
+                        <li><strong>BOOLEAN</strong> - True/false value</li>
+                        <li><strong>DECIMAL(p,s)</strong> - Exact numeric value (p = precision, s = scale)</li>
+                    </ul>
+                    
+                    <h3>Constraints</h3>
+                    <ul>
+                        <li><strong>PRIMARY KEY</strong> - Uniquely identifies each row</li>
+                        <li><strong>FOREIGN KEY</strong> - Creates a link between tables</li>
+                        <li><strong>NOT NULL</strong> - Ensures a column cannot have NULL values</li>
+                        <li><strong>UNIQUE</strong> - Ensures all values in a column are different</li>
+                        <li><strong>DEFAULT</strong> - Sets a default value for a column</li>
+                    </ul>
+                    
+                    <p>Example: Create a customers table</p>
+                    <div class="code-block">
+                        CREATE TABLE customers (<br>
+                            id INTEGER PRIMARY KEY,<br>
+                            name VARCHAR(100) NOT NULL,<br>
+                            email VARCHAR(100) UNIQUE,<br>
+                            city VARCHAR(50) DEFAULT 'Unknown',<br>
+                            created_at DATE<br>
+                        );
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "Which constraint ensures all values in a column are unique?",
+                        options: [
+                            "PRIMARY KEY",
+                            "FOREIGN KEY",
+                            "UNIQUE",
+                            "NOT NULL"
+                        ],
+                        answer: 2
+                    },
+                    {
+                        question: "What does the PRIMARY KEY constraint do?",
+                        options: [
+                            "Makes the column the default value",
+                            "Uniquely identifies each row in the table",
+                            "Links to another table",
+                            "Prevents NULL values"
+                        ],
+                        answer: 1
+                    },
+                    {
+                        question: "Which data type would you use for a product description?",
+                        options: [
+                            "INTEGER",
+                            "VARCHAR(50)",
+                            "TEXT",
+                            "BOOLEAN"
+                        ],
+                        answer: 2
+                    }
+                ],
+                project: {
+                    title: "Complete E-commerce Database",
+                    description: "Design and implement a complete e-commerce database schema.",
+                    steps: [
+                        "Create a 'customers' table with appropriate columns and constraints",
+                        "Create a 'products' table with columns: id, name, description, price, category",
+                        "Create an 'orders' table that links to customers and includes order_date",
+                        "Create an 'order_items' table that links orders to products with quantity",
+                        "Define primary keys and foreign key relationships between tables",
+                        "Insert sample data into all tables",
+                        "Write a query to show all orders with customer and product details"
+                    ]
+                }
+            }
+        ];
+
+        // DOM elements
+        const levelsContainer = document.getElementById('levels-container');
+        const lessonContent = document.getElementById('lesson-content');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        
+        // Current state
+        let currentLevel = 1;
+        let completedLevels = JSON.parse(localStorage.getItem('completedLevels')) || [];
+        
+        // Initialize the app
+        function initApp() {
+            renderLevelCards();
+            updateProgress();
+            
+            // Show level 1 by default
+            showLesson(1);
+        }
+        
+        // Render level cards
+        function renderLevelCards() {
+            levelsContainer.innerHTML = '';
+            
+            levels.forEach(level => {
+                const card = document.createElement('div');
+                card.className = 'level-card';
+                if (level.id > 1 && !completedLevels.includes(level.id - 1)) {
+                    card.classList.add('locked');
+                }
+                if (completedLevels.includes(level.id)) {
+                    card.classList.add('completed');
+                }
+                
+                card.innerHTML = `
+                    <div class="level-number">${level.id}</div>
+                    <h3 class="level-title">${level.title}</h3>
+                    <p class="level-desc">${level.description}</p>
+                `;
+                
+                card.addEventListener('click', () => {
+                    if (!card.classList.contains('locked')) {
+                        showLesson(level.id);
+                    }
+                });
+                
+                levelsContainer.appendChild(card);
+            });
+        }
+        
+        // Show lesson content
+        function showLesson(levelId) {
+            currentLevel = levelId;
+            const level = levels.find(l => l.id === levelId);
+            
+            if (!level) return;
+            
+            // Update progress text
+            progressText.textContent = `Level ${levelId} of 10`;
+            
+            // Build lesson content
+            let content = `
+                <div class="lesson-header">
+                    <h2 class="lesson-title">Level ${levelId}: ${level.title}</h2>
+                    <div class="lesson-nav">
+                        ${levelId > 1 ? `<button class="btn btn-outline" onclick="showLesson(${levelId - 1})"><i class="fas fa-arrow-left"></i> Previous</button>` : ''}
+                        ${levelId < 10 ? `<button class="btn btn-outline" onclick="showLesson(${levelId + 1})">Next <i class="fas fa-arrow-right"></i></button>` : ''}
+                    </div>
+                </div>
+                <div class="lesson-body">
+                    ${level.content}
+                </div>
+                <div class="quiz-container">
+                    <h3 class="quiz-title"><i class="fas fa-question-circle"></i> Test Your Knowledge</h3>
+                    ${renderQuiz(level.quiz)}
+                    <button class="btn btn-primary" onclick="checkQuiz(${levelId})">
+                        <i class="fas fa-check"></i> Check Answers
+                    </button>
+                    <div class="result-message" id="quiz-result"></div>
+                </div>
+                <div class="project-container">
+                    <h3 class="project-title"><i class="fas fa-laptop-code"></i> Real-World Project</h3>
+                    <div class="project-desc">
+                        <strong>${level.project.title}</strong><br>
+                        ${level.project.description}
+                    </div>
+                    <h4>Steps to complete:</h4>
+                    <ol class="project-steps">
+                        ${level.project.steps.map(step => `<li>${step}</li>`).join('')}
+                    </ol>
+                </div>
+                <div class="level-completed" id="level-completed">
+                    <h3><i class="fas fa-trophy"></i> Level ${levelId} Completed!</h3>
+                    <p>Great job! You've mastered ${level.title}.</p>
+                    <button class="btn btn-primary" onclick="nextLevel()">
+                        ${levelId < 10 ? 'Continue to Next Level' : 'Finish Course!'}
+                    </button>
+                </div>
+            `;
+            
+            lessonContent.innerHTML = content;
+            lessonContent.style.display = 'block';
+            
+            // Scroll to lesson
+            lessonContent.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Render quiz questions
+        function renderQuiz(quiz) {
+            return quiz.map((q, index) => `
+                <div class="question">
+                    <p><strong>Question ${index + 1}:</strong> ${q.question}</p>
+                    <div class="options" id="options-${index}">
+                        ${q.options.map((option, optIndex) => `
+                            <div class="option" data-question="${index}" data-option="${optIndex}" onclick="selectOption(${index}, ${optIndex})">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Handle option selection
+        function selectOption(questionIndex, optionIndex) {
+            // Remove selected class from all options for this question
+            const options = document.querySelectorAll(`[data-question="${questionIndex}"]`);
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selected class to clicked option
+            const selectedOption = document.querySelector(`[data-question="${questionIndex}"][data-option="${optionIndex}"]`);
+            selectedOption.classList.add('selected');
+        }
+        
+        // Check quiz answers
+        function checkQuiz(levelId) {
+            const level = levels.find(l => l.id === levelId);
+            const resultDiv = document.getElementById('quiz-result');
+            let correctAnswers = 0;
+            
+            // Check each question
+            level.quiz.forEach((q, index) => {
+                const selectedOption = document.querySelector(`[data-question="${index}"].selected`);
+                if (selectedOption) {
+                    const selectedValue = parseInt(selectedOption.dataset.option);
+                    if (selectedValue === q.answer) {
+                        correctAnswers++;
+                        selectedOption.style.backgroundColor = '#d4edda';
+                        selectedOption.style.borderColor = '#c3e6cb';
+                    } else {
+                        selectedOption.style.backgroundColor = '#f8d7da';
+                        selectedOption.style.borderColor = '#f5c6cb';
+                        
+                        // Highlight correct answer
+                        const correctOption = document.querySelector(`[data-question="${index}"][data-option="${q.answer}"]`);
+                        correctOption.style.backgroundColor = '#d1e7dd';
+                        correctOption.style.borderColor = '#badbcc';
+                    }
+                }
+            });
+            
+            // Show result
+            if (correctAnswers === level.quiz.length) {
+                resultDiv.className = 'result-message result-success';
+                resultDiv.textContent = `Perfect! You got all ${correctAnswers} questions correct!`;
+                resultDiv.style.display = 'block';
+                
+                // Mark level as completed if not already
+                if (!completedLevels.includes(levelId)) {
+                    completedLevels.push(levelId);
+                    localStorage.setItem('completedLevels', JSON.stringify(completedLevels));
+                    renderLevelCards();
+                    updateProgress();
+                    
+                    // Show completion message
+                    setTimeout(() => {
+                        document.getElementById('level-completed').style.display = 'block';
+                    }, 1000);
+                }
+            } else {
+                resultDiv.className = 'result-message result-error';
+                resultDiv.textContent = `You got ${correctAnswers} out of ${level.quiz.length} correct. Review the material and try again!`;
+                resultDiv.style.display = 'block';
+            }
+        }
+        
+        // Go to next level
+        function nextLevel() {
+            if (currentLevel < 10) {
+                showLesson(currentLevel + 1);
+            } else {
+                // Final completion
+                lessonContent.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <h2 style="color: var(--success); font-size: 2.5rem; margin-bottom: 20px;">
+                            <i class="fas fa-graduation-cap"></i> Congratulations!
+                        </h2>
+                        <p style="font-size: 1.3rem; margin-bottom: 30px;">
+                            You've completed all 10 levels of SQL Master!<br>
+                            You now have a solid foundation in SQL fundamentals.
+                        </p>
+                        <div style="background: #e6f7ff; padding: 20px; border-radius: 10px; max-width: 600px; margin: 0 auto;">
+                            <h3 style="margin-bottom: 15px;">Next Steps:</h3>
+                            <ul style="text-align: left; line-height: 1.8;">
+                                <li>Practice with real databases (MySQL, PostgreSQL, SQLite)</li>
+                                <li>Explore advanced topics: window functions, CTEs, indexing</li>
+                                <li>Build more complex projects like a full e-commerce system</li>
+                                <li>Contribute to open-source projects that use SQL</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Update progress bar
+        function updateProgress() {
+            const progress = (completedLevels.length / levels.length) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+        
+        // Initialize the app when the page loads
+        window.onload = initApp;
+    </script>
+</body>
+  </html>
